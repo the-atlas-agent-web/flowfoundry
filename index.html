@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d6b5f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
 <title>WhatsApp Appointment Kit for n8n — FlowFoundry</title>
 <meta name="description" content="A complete WhatsApp appointment kit for n8n: booking, reminders, cancellation, visual availability card, Google or Outlook calendar and 18 languages. 40 booking nodes, 7 reminder nodes, 530 checks.">
 <style>
@@ -181,6 +182,26 @@
     .chat-story,.picker-strip{grid-template-columns:1fr}
     .picker-strip .shot img{height:auto;max-height:420px;object-fit:contain}
   }
+
+  /* ---- polish: motion + focus (identity kept: paper + forest green) ---- */
+  body{background:radial-gradient(900px 420px at 88% -140px, rgba(13,107,95,.09), transparent 62%), radial-gradient(700px 380px at -8% 34%, rgba(124,227,139,.10), transparent 58%), var(--paper)}
+  .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--accent),#7ce38b);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+  .top{transition:box-shadow .25s ease}
+  .top.scrolled{box-shadow:0 10px 28px rgba(13,43,39,.10)}
+  .metric,.feature,.card,.stat,.shot,.price-card,.filemap{transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+  .feature:hover,.card:hover,.stat:hover,.shot:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(13,43,39,.10)}
+  .btn{transition:transform .18s ease, box-shadow .18s ease, filter .18s ease}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 10px 24px rgba(13,107,95,.22)}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  summary:hover{color:var(--accent)}
+  html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .65s ease, transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+  html.js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    html.js .rv{opacity:1!important;transform:none!important;transition:none!important}
+    .feature,.card,.stat,.shot,.price-card,.filemap,.btn,.top{transition:none!important}
+    .feature:hover,.card:hover,.stat:hover,.shot:hover,.btn:hover{transform:none!important}
+  }
 </style>
 </head>
 <body>
@@ -254,7 +275,7 @@
     <h2>18 languages, not one translated menu.</h2>
     <p>The conversation, service names, day/time lists, confirmations and calendar card all follow the selected language. Hebrew and Arabic are RTL; Thai and Lao use the right font and shaping.</p>
   </div>
-  <div style="overflow-x:auto">
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Languages table (scrolls horizontally on narrow screens)">
     <table class="lang-table">
       <thead><tr><th>Language</th><th>Code</th><th>Direction</th><th>Card font</th><th>Native name</th></tr></thead>
       <tbody>
@@ -438,17 +459,59 @@
   <details><summary>Does it work with Outlook?</summary><p>Yes. Set <code>CALENDAR_PROVIDER=outlook</code> and the helper talks to Microsoft Graph with app-only credentials (no user sign-in, no consent screen). Every booking also carries Add-to-Google and Add-to-Outlook links for the customer. Google Calendar remains the default. Calendly is not supported.</p></details>
   <details><summary>Can the customer get back to the menu?</summary><p>Yes. Every list has a Main menu row, and typing <code>menu</code> (or <code>start over</code>, <code>restart</code>, <code>home</code>, <code>0</code>) returns to the menu from any step. <code>back</code> goes one step back. Hours, prices and human answers do not cancel a booking in progress.</p></details>
 </section>
-</main>
 
 <div class="final">
   <h2>Stop rebuilding the same booking flow.</h2>
   <p>Import the kit, connect the client’s number and calendar, and spend your time on the parts that actually need you.</p>
   <a class="btn" href="#pricing" style="background:#fff;color:#0c554d">Get the kit</a>
 </div>
+</main>
 
 <footer class="wrap">
   <div>FlowFoundry · WhatsApp Appointment Kit for n8n · <a href="https://maemetrics.com">by MaeMetrics</a></div>
   <div>Retail licence · Agency licence · <a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="mailto:support@maemetrics.com">Support</a></div>
 </footer>
+
+<script>
+(function(){
+  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  document.documentElement.classList.add('js');
+  var prog=document.createElement('div'); prog.className='prog'; prog.setAttribute('aria-hidden','true'); document.body.appendChild(prog);
+  var top=document.querySelector('.top');
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;prog.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')'; if(top) top.classList.toggle('scrolled',h.scrollTop>8);}
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+  var els=[].slice.call(document.querySelectorAll('.section-head, .feature, .card, .stat, .shot, .price-card, .final, .lang-table, .filemap, .tree'));
+  els.forEach(function(el){
+    el.classList.add('rv');
+    var sibs=[].slice.call(el.parentElement.children).filter(function(x){return x.classList.contains('rv');});
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el),6)*70+'ms');
+  });
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });},{rootMargin:'0px 0px -6% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+    setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+  var nums=[].slice.call(document.querySelectorAll('.stats .stat b'));
+  if(nums.length && !reduce){
+    var targets=nums.map(function(n){var v=parseInt(n.textContent.replace(/[^0-9]/g,''),10);return isNaN(v)?null:v;});
+    var started=false;
+    function run(){
+      if(started) return; started=true;
+      var t0=performance.now(), dur=900;
+      function tick(now){
+        var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+        nums.forEach(function(n,i){ if(targets[i]!=null) n.textContent=String(Math.round(targets[i]*e)); });
+        if(p<1) requestAnimationFrame(tick); else nums.forEach(function(n,i){ if(targets[i]!=null) n.textContent=String(targets[i]); });
+      }
+      requestAnimationFrame(tick);
+    }
+    var statsEl=nums[0].closest('.stats');
+    if('IntersectionObserver' in window && statsEl){
+      var io2=new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ run(); io2.disconnect(); } }); },{threshold:.35});
+      io2.observe(statsEl);
+    } else run();
+  }
+})();
+</script>
 </body>
 </html>
