@@ -13,7 +13,7 @@
     --warm:#eadcc7; --radius:22px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -328,7 +328,7 @@
 
   /* animated example of the product (looped chat flow) */
   .flowplay{max-width:560px;margin:0 auto 26px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(13,43,39,.35)}
-  .fp-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#f1ebdf;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+  .fp-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#f1ebdf;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#3f504b}
   .fp-bar i{width:9px;height:9px;border-radius:50%;background:#e0655a;display:inline-block}
   .fp-bar i:nth-child(2){background:#e8b23c}.fp-bar i:nth-child(3){background:#5bbd6a}
   .fp-bar .fp-name{margin-left:8px}
@@ -338,8 +338,8 @@
   .fp-msg.them{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:4px}
   .fp-msg.us{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
   .fp-msg.us b{font-weight:800}
-  .fp-chip{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-top:4px}
-  .fp-chip.on{background:#fff;color:var(--accent);border-color:#fff;font-weight:700}
+  .fp-chip{display:inline-block;background:#fff;color:#0d6b5f;border:1px solid rgba(13,107,95,.25);border-radius:999px;padding:1px 9px;font-size:12px;margin-top:4px;font-weight:600}
+  .fp-chip.on{background:#0a5a50;color:#fff;border-color:#0a5a50;font-weight:700}
   .flowplay.play .fp-msg{animation:fpIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--t)}
   @keyframes fpIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ .flowplay .fp-msg{opacity:1!important;animation:none!important} }
@@ -569,15 +569,15 @@
     </div>
   </div>
   <div class="chat-story">
-    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-1.jpg" alt="Actual WhatsApp chat: menu and booking start"><figcaption>01 · Menu and booking start</figcaption></figure>
-    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-2.jpg" alt="Actual WhatsApp chat: day, time and name steps"><figcaption>02 · Day, time and name</figcaption></figure>
-    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-3.jpg" alt="Actual WhatsApp chat: confirmation and booked receipt"><figcaption>03 · Confirmation and receipt</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-1.jpg" width="472" height="900" alt="Actual WhatsApp chat: menu and booking start"><figcaption>01 · Menu and booking start</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-2.jpg" width="472" height="900" alt="Actual WhatsApp chat: day, time and name steps"><figcaption>02 · Day, time and name</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-3.jpg" width="472" height="900" alt="Actual WhatsApp chat: confirmation and booked receipt"><figcaption>03 · Confirmation and receipt</figcaption></figure>
   </div>
   <p class="micro">The loop above is an illustration of the flow; these are the real screens, split into three readable parts. <a href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener">Open the complete conversation</a>.</p>
   <div class="picker-strip">
-    <a class="shot" href="assets/whatsapp-real-options.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-options-thumb.jpg" alt="Actual WhatsApp option picker"><small>Actual option picker</small></a>
-    <a class="shot" href="assets/whatsapp-real-days.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-days-thumb.jpg" alt="Actual WhatsApp day picker"><small>Actual day picker</small></a>
-    <a class="shot" href="assets/whatsapp-real-times.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-times-thumb.jpg" alt="Actual WhatsApp time picker"><small>Actual time picker</small></a>
+    <a class="shot" href="assets/whatsapp-real-options.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-options-thumb.jpg" width="600" height="880" alt="Actual WhatsApp option picker"><small>Actual option picker</small></a>
+    <a class="shot" href="assets/whatsapp-real-days.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-days-thumb.jpg" width="600" height="989" alt="Actual WhatsApp day picker"><small>Actual day picker</small></a>
+    <a class="shot" href="assets/whatsapp-real-times.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-times-thumb.jpg" width="600" height="1186" alt="Actual WhatsApp time picker"><small>Actual time picker</small></a>
   </div>
 </section>
 
@@ -589,13 +589,13 @@
   <div class="shot workflow-shot">
     <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>n8n · booking workflow</span></div>
     <a href="assets/n8n-workflow-canvas.png" target="_blank" rel="noopener">
-      <img loading="lazy" src="assets/n8n-workflow-canvas.png" alt="Actual n8n editor showing the 40-node booking workflow">
+      <img loading="lazy" src="assets/n8n-workflow-canvas.png" width="1920" height="990" alt="Actual n8n editor showing the 40-node booking workflow">
     </a>
     <small>Actual n8n editor · 40-node booking workflow · open full size</small>
   </div>
   <div class="shot" style="margin-top:18px">
     <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>calendar.google.com · test calendar</span></div>
-    <img loading="lazy" src="assets/google-calendar-week.png" alt="Actual Google Calendar week view with eight demo appointments">
+    <img loading="lazy" src="assets/google-calendar-week.png" width="1600" height="1100" alt="Actual Google Calendar week view with eight demo appointments">
     <small>Actual Google Calendar week view · test calendar · eight demo appointments · 26–29 Oct 2026</small>
   </div>
 </section>

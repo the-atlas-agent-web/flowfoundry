@@ -1,8 +1,10 @@
-# FlowFoundry
+# FlowFoundry — product site
 
-Product site for the WhatsApp Appointment Kit for n8n.
+Static marketing site for the FlowFoundry WhatsApp appointment kit for n8n.
+Live at https://flowfoundry.maemetrics.com/ (Cloudflare Pages project `flowfoundry`).
 
-Static site, published with GitHub Pages. The checkout links are intentionally
-replaced by an early-access email until the payment account is live.
+Checkout runs on Polar (retail and agency licences). Do not change pricing or
+checkout URLs here without updating the product record.
 
-Full kit: https://the-atlas-agent-web.github.io/flowfoundry/
+Deploy: copy `index.html`, `legal.html` and `assets/` to a clean directory, then
+`npx wrangler@latest pages deploy . --project-name flowfoundry --branch main`.
