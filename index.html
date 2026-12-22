@@ -221,6 +221,128 @@
   @media (prefers-reduced-motion: reduce){
     .flow-slide,.flow-toast{transition:none!important}
   }
+
+  /* ---------- design upgrade (paper + forest-green identity kept) ---------- */
+  .top{background:rgba(246,241,231,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;background:none;color:var(--accent);padding:0;border-radius:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.75}
+  .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding:0;font-size:13.5px;color:var(--muted)}
+  .trust li{display:inline-flex;align-items:center;gap:7px}
+  .trust li::before{content:"";width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg) translateY(-1px);flex:none}
+  /* gap / comparison */
+  .gap{padding:64px 0 40px}
+  .versus2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .vcard2{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+  .vcard2.bad{background:linear-gradient(180deg,rgba(255,122,107,.07),rgba(255,255,255,.4))}
+  .vcard2.good{border-color:rgba(13,107,95,.35);box-shadow:0 28px 60px -40px rgba(13,107,95,.45);background:linear-gradient(180deg,rgba(124,227,139,.14),var(--card))}
+  .vcard2 .tag2{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c0453a;margin-bottom:14px}
+  .vcard2.good .tag2{color:var(--accent)}
+  .vcard2 ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .vcard2 li{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--ink)}
+  .vcard2 li::before{content:"×";display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#fbe4e0;border:1px solid #efc0b7;color:#c0453a;font-weight:800;font-size:14px;line-height:1}
+  .vcard2.good li::before{content:"✓";background:#dff1ec;border-color:rgba(13,107,95,.35);color:var(--accent);font-size:12px}
+  .vcard2 li strong{color:var(--ink)}
+  /* bento + mini UI proofs */
+  .bento2{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .btile{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+  .btile::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(13,107,95,.10),transparent 65%)}
+  .btile:hover::before{opacity:1}
+  .btile>*{position:relative;z-index:1}
+  .btile.span7{grid-column:span 7}.btile.span5{grid-column:span 5}
+  .btile h3{font-size:20px;margin:0 0 7px}
+  .btile p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .mini-ui{margin-top:16px;font-size:13px}
+  .wa-ui,.rem-ui{background:#e7f3ee;border:1px solid rgba(13,107,95,.16);border-radius:16px;padding:12px 14px;max-width:360px}
+  .wa-bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:9px 12px;color:var(--ink);font-size:13px;box-shadow:0 1px 0 rgba(13,43,39,.06);max-width:280px}
+  .wa-days,.wa-times{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .wa-days span,.wa-times span{border:1px solid rgba(13,107,95,.25);background:#fff;border-radius:999px;padding:4px 11px;font-size:12px;color:var(--ink)}
+  .wa-days span.on,.wa-times span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .wa-btn{display:inline-flex;margin-top:10px;background:var(--accent);color:#fff;border-radius:10px;padding:7px 14px;font-size:12.5px;font-weight:700}
+  .wa-actions{display:flex;gap:7px;margin-top:9px}
+  .wa-actions span{border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:700;border:1px solid rgba(13,107,95,.25);background:#fff;color:var(--ink)}
+  .wa-actions .yes{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lang-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .lang-chips span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink)}
+  .lang-chips span:last-child{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lock-ui{display:grid;gap:8px}
+  .lock-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+  .lock-row b{color:var(--accent);font-weight:700}
+  .features.compact{grid-template-columns:repeat(3,1fr);margin-top:16px}
+  /* chrome on proof screenshots */
+  .shot .chrome{display:flex;align-items:center;gap:6px;padding:8px 10px;margin:-12px -12px 12px;border-bottom:1px solid var(--line);background:#f1ebdf;border-radius:18px 18px 0 0}
+  .shot .chrome i{width:9px;height:9px;border-radius:50%;background:#e0655a;display:inline-block}
+  .shot .chrome i:nth-child(2){background:#e8b23c}.shot .chrome i:nth-child(3){background:#5bbd6a}
+  .shot .chrome span{margin-left:8px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted)}
+  /* privacy band */
+  .privacy-band{background:linear-gradient(180deg,rgba(13,107,95,.06),rgba(124,227,139,.05));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0;margin:40px 0 0}
+  .trust-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 18px}
+  .tstat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px}
+  .tstat strong{display:block;font-size:42px;line-height:1;letter-spacing:-.04em;color:var(--accent);font-weight:900}
+  .tstat span{display:block;margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
+  .term2{background:#0d2b27;color:#d9efea;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(13,43,39,.5)}
+  .term2-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#9fc7c1}
+  .dots2{display:inline-flex;gap:6px}.dots2 i{width:9px;height:9px;border-radius:50%;background:#e0655a}.dots2 i:nth-child(2){background:#e8b23c}.dots2 i:nth-child(3){background:#5bbd6a}
+  .term2 pre{margin:0;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9efea}
+  .term2 .ok2{color:#9fe3c2;font-weight:700}
+  .term2 .dim2{color:#7fa9a1}
+  /* ownership */
+  .own-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .own-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .own-card h3{font-size:17px;margin:0 0 6px}
+  .own-card p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+  .own-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+  .own-cta .micro{margin:0}
+  /* FAQ accordion restyle */
+  #faq{margin-top:20px}
+  #faq details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0}
+  #faq details:first-of-type{border-top:1px solid var(--line)}
+  #faq summary{list-style:none;position:relative;padding:17px 44px 17px 0;font-size:18px;font-weight:700;line-height:1.35}
+  #faq summary::-webkit-details-marker{display:none}
+  #faq summary:hover{color:var(--accent)}
+  #faq summary::after{content:"";position:absolute;right:6px;top:50%;width:13px;height:13px;transform:translateY(-50%);background:linear-gradient(var(--accent),var(--accent)) center/13px 1.6px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1.6px 13px no-repeat;transition:transform .25s ease}
+  #faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  #faq details p{color:var(--muted);margin:0 0 18px;font-size:15px;max-width:68ch;line-height:1.7}
+  /* final CTA glow card */
+  .final{position:relative;overflow:hidden;max-width:960px;margin:56px auto;padding:44px 36px 40px;border-radius:30px;border:1px solid rgba(13,107,95,.30);text-align:center;background:radial-gradient(560px 260px at 50% 0%,rgba(124,227,139,.26),transparent 70%),linear-gradient(180deg,#0d3b34,#0a2a25);color:#fff;box-shadow:0 40px 90px -46px rgba(13,107,95,.55)}
+  .final .eyebrow{color:#9fe3c2;justify-content:center}
+  .final .eyebrow::before{background:#9fe3c2}
+  .final h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.03em;line-height:1.05;margin:10px auto 12px;max-width:18em;color:#fff}
+  .final p{color:#d9efea;margin:0 auto 22px;max-width:60ch;font-size:16px;line-height:1.6}
+  .final .btn{background:#9fe3c2;color:#0c3b32;border-color:rgba(255,255,255,.3)}
+  .final .final-fine{font-size:12.5px;color:#9fc7c1;margin:14px auto 0}
+  /* footer watermark */
+  .watermark{font-weight:900;font-size:clamp(48px,12.5vw,170px);line-height:.8;letter-spacing:-.05em;text-align:center;white-space:nowrap;overflow:hidden;user-select:none;color:transparent;-webkit-text-stroke:1px rgba(13,43,39,.16);padding:26px 0 6px;-webkit-mask-image:linear-gradient(180deg,#000 20%,transparent 95%);mask-image:linear-gradient(180deg,#000 20%,transparent 95%)}
+  @media(max-width:900px){
+    .versus2{grid-template-columns:1fr}
+    .btile.span7,.btile.span5{grid-column:span 12}
+    .features.compact{grid-template-columns:1fr 1fr}
+    .trust-stats{grid-template-columns:1fr 1fr}
+    .own-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    .features.compact{grid-template-columns:1fr}
+    .trust-stats{grid-template-columns:1fr}
+    .final{padding:30px 18px 26px;margin:36px 12px}
+    .btile{padding:20px 18px}
+  }
+
+  /* animated example of the product (looped chat flow) */
+  .flowplay{max-width:560px;margin:0 auto 26px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(13,43,39,.35)}
+  .fp-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#f1ebdf;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+  .fp-bar i{width:9px;height:9px;border-radius:50%;background:#e0655a;display:inline-block}
+  .fp-bar i:nth-child(2){background:#e8b23c}.fp-bar i:nth-child(3){background:#5bbd6a}
+  .fp-bar .fp-name{margin-left:8px}
+  .fp-bar .fp-auto{margin-left:auto;color:var(--accent);font-weight:600}
+  .fp-chat{background:#e7f3ee;padding:16px 14px 18px;display:flex;flex-direction:column;gap:9px;min-height:290px}
+  .fp-msg{max-width:78%;padding:9px 12px;font-size:13.5px;line-height:1.45;border-radius:14px;opacity:0;box-shadow:0 1px 0 rgba(13,43,39,.06)}
+  .fp-msg.them{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:4px}
+  .fp-msg.us{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+  .fp-msg.us b{font-weight:800}
+  .fp-chip{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:1px 9px;font-size:12px;margin-top:4px}
+  .fp-chip.on{background:#fff;color:var(--accent);border-color:#fff;font-weight:700}
+  .flowplay.play .fp-msg{animation:fpIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--t)}
+  @keyframes fpIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){ .flowplay .fp-msg{opacity:1!important;animation:none!important} }
 </style>
 </head>
 <body>
@@ -251,6 +373,7 @@
       <a class="btn ghost" href="#pricing">Agency licence — $249</a>
     </div>
     <p class="micro">Launch price for the first 50 retail / 20 agency licences. 14-day refund. No subscription.</p>
+    <ul class="trust"><li>One payment, no subscription</li><li>14-day refund</li><li>No licence key</li></ul>
     <div class="stats">
       <div class="stat"><b>40</b><span>booking nodes</span></div>
       <div class="stat"><b>7</b><span>reminder nodes</span></div>
@@ -280,18 +403,76 @@
   </div>
 </section>
 
+<section class="wrap gap" aria-label="The gap">
+  <div class="section-head">
+    <span class="eyebrow">The gap</span>
+    <h2>Most n8n templates stop at “send a message”.</h2>
+    <p>The parts that break in a real business happen after that: two customers tapping the same slot, a calendar write that fails, a webhook delivered twice. This kit is built around those moments.</p>
+  </div>
+  <div class="versus2">
+    <div class="vcard2 bad">
+      <span class="tag2">A typical flow</span>
+      <ul>
+        <li class="no"><span><strong>Double-books a slot</strong> when two chats overlap.</span></li>
+        <li class="no"><span><strong>Leaves stale slots</strong> available after a failed calendar write.</span></li>
+        <li class="no"><span><strong>Duplicates bookings</strong> when the same webhook arrives twice.</span></li>
+        <li class="no"><span><strong>“Cancel” guesses</strong> which appointment the customer means.</span></li>
+      </ul>
+    </div>
+    <div class="vcard2 good">
+      <span class="tag2">This kit</span>
+      <ul>
+        <li><span><strong>Per-phone and per-slot locks</strong> — two customers cannot take the same time.</span></li>
+        <li><span><strong>Failure compensation</strong> — the calendar event is deleted and the slot released.</span></li>
+        <li><span><strong>Five-id dedupe</strong> and an invalid-sender gate against duplicates and noise.</span></li>
+        <li><span><strong>“Cancel” lists your bookings</strong>, so the customer chooses which one to cancel.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="wrap" id="features">
   <div class="section-head">
+    <span class="eyebrow">What's inside</span>
     <h2>Not another demo workflow.</h2>
     <p>Most n8n templates stop at “send a message”. This one handles the parts that break in production: double booking, stale slots, duplicate webhooks, failed calendar writes and customers with several appointments.</p>
   </div>
-  <div class="features">
-    <div class="feature"><b>Day-first booking</b><span>Weekly card, then day, service and time. No ten-row ceiling.</span></div>
-    <div class="feature"><b>Atomic locks</b><span>Per-phone session lock and per-slot lock; two customers cannot take the same time.</span></div>
+  <div class="bento2">
+    <article class="btile span7">
+      <h3>Day-first booking</h3>
+      <p>Weekly card, then day, service and time. No ten-row ceiling.</p>
+      <div class="mini-ui wa-ui" aria-hidden="true">
+        <div class="wa-bubble">Which day suits you?</div>
+        <div class="wa-days"><span>Mon 26</span><span class="on">Tue 27</span><span>Wed 28</span></div>
+        <div class="wa-times"><span>09:00</span><span class="on">10:30</span><span>14:00</span></div>
+        <div class="wa-btn">Confirm booking</div>
+      </div>
+    </article>
+    <article class="btile span5">
+      <h3>Reminder actions</h3>
+      <p>Confirm arrival or cancel from the template buttons; the bot updates the right appointment.</p>
+      <div class="mini-ui rem-ui" aria-hidden="true">
+        <div class="wa-bubble">Reminder: your appointment is tomorrow at 10:30.</div>
+        <div class="wa-actions"><span class="yes">Confirm arrival</span><span class="no">Cancel</span></div>
+      </div>
+    </article>
+    <article class="btile span5">
+      <h3>18 languages</h3>
+      <p>English, Hebrew, Arabic, Russian, Spanish, French, Portuguese, German, Italian, Turkish, Hindi, Indonesian, Vietnamese, Chinese, Japanese, Korean, Thai and Lao, with RTL cards.</p>
+      <div class="mini-ui lang-chips" aria-hidden="true"><span>English</span><span>עברית</span><span>العربية</span><span>ไทย</span><span>ລາວ</span><span>日本語</span><span>+12</span></div>
+    </article>
+    <article class="btile span7">
+      <h3>Atomic locks</h3>
+      <p>Per-phone session lock and per-slot lock; two customers cannot take the same time.</p>
+      <div class="mini-ui lock-ui" aria-hidden="true">
+        <div class="lock-row"><span>Session lock · +972 5x ••• 4012</span><b>locked</b></div>
+        <div class="lock-row"><span>Slot · Tue 27 · 10:30</span><b>taken</b></div>
+      </div>
+    </article>
+  </div>
+  <div class="features compact">
     <div class="feature"><b>Failure compensation</b><span>If the appointment row fails after the calendar event is created, the event is deleted and the slot released.</span></div>
-    <div class="feature"><b>Reminder actions</b><span>Confirm arrival or cancel from the template buttons; the bot updates the right appointment.</span></div>
     <div class="feature"><b>Multiple appointments</b><span>“Cancel” returns a list, so the customer chooses which booking to cancel.</span></div>
-    <div class="feature"><b>18 languages</b><span>English, Hebrew, Arabic, Russian, Spanish, French, Portuguese, German, Italian, Turkish, Hindi, Indonesian, Vietnamese, Chinese, Japanese, Korean, Thai and Lao, with RTL cards.</span></div>
     <div class="feature"><b>Idempotent deploy</b><span>Creates tables and columns, uploads both workflows, safe to run twice.</span></div>
     <div class="feature"><b>Real documentation</b><span>Every node has a note; setup, onboarding, updating and rollback are documented.</span></div>
     <div class="feature"><b>Google or Outlook</b><span>Service-account Google Calendar or Microsoft Graph for Outlook/M365. No OAuth app, no password, no credential in n8n.</span></div>
@@ -376,12 +557,23 @@
     <h2>Real WhatsApp. Real booking.</h2>
     <p>This is the actual WhatsApp conversation with the Meta test number, not a render. It shows the menu, the service step, the native day and time pickers, the name step, the confirmation, and the booked receipt. The test name is <b>Atlas Testing</b>; no real customer data is shown.</p>
   </div>
+  <div class="flowplay" aria-hidden="true">
+    <div class="fp-bar"><i></i><i></i><i></i><span class="fp-name">WhatsApp · example flow</span><span class="fp-auto">looped</span></div>
+    <div class="fp-chat">
+      <div class="fp-msg them" style="--t:0s">Hi, I'd like to book a slot</div>
+      <div class="fp-msg us" style="--t:1.1s">What can I help you with?<br><b>1</b> · Book appointment</div>
+      <div class="fp-msg them" style="--t:2.3s">1</div>
+      <div class="fp-msg us" style="--t:3.5s">Pick a day:<br><span class="fp-chip">Tue 27</span> <span class="fp-chip on">Wed 28</span></div>
+      <div class="fp-msg them" style="--t:4.9s">Wed 28 · 10:30</div>
+      <div class="fp-msg us" style="--t:6.1s">Booked ✓ Wed 28, 10:30</div>
+    </div>
+  </div>
   <div class="chat-story">
     <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-1.jpg" alt="Actual WhatsApp chat: menu and booking start"><figcaption>01 · Menu and booking start</figcaption></figure>
     <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-2.jpg" alt="Actual WhatsApp chat: day, time and name steps"><figcaption>02 · Day, time and name</figcaption></figure>
     <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-3.jpg" alt="Actual WhatsApp chat: confirmation and booked receipt"><figcaption>03 · Confirmation and receipt</figcaption></figure>
   </div>
-  <p class="micro">Same chat, split into three readable screens. <a href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener">Open the complete conversation</a>.</p>
+  <p class="micro">The loop above is an illustration of the flow; these are the real screens, split into three readable parts. <a href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener">Open the complete conversation</a>.</p>
   <div class="picker-strip">
     <a class="shot" href="assets/whatsapp-real-options.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-options-thumb.jpg" alt="Actual WhatsApp option picker"><small>Actual option picker</small></a>
     <a class="shot" href="assets/whatsapp-real-days.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-days-thumb.jpg" alt="Actual WhatsApp day picker"><small>Actual day picker</small></a>
@@ -395,19 +587,46 @@
     <p>The workflow and calendar behind the chat above. Both are actual captures: the imported n8n editor and the test Google Calendar used by the booking flow.</p>
   </div>
   <div class="shot workflow-shot">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>n8n · booking workflow</span></div>
     <a href="assets/n8n-workflow-canvas.png" target="_blank" rel="noopener">
       <img loading="lazy" src="assets/n8n-workflow-canvas.png" alt="Actual n8n editor showing the 40-node booking workflow">
     </a>
     <small>Actual n8n editor · 40-node booking workflow · open full size</small>
   </div>
   <div class="shot" style="margin-top:18px">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>calendar.google.com · test calendar</span></div>
     <img loading="lazy" src="assets/google-calendar-week.png" alt="Actual Google Calendar week view with eight demo appointments">
     <small>Actual Google Calendar week view · test calendar · eight demo appointments · 26–29 Oct 2026</small>
   </div>
 </section>
 
+<section class="privacy-band" id="privacy">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Privacy by default</span>
+      <h2>No tokens. No client data. No surprises.</h2>
+      <p>The template ships with placeholders only. Your Meta token, calendar credentials and every client booking stay in your own n8n and calendar — never in the kit.</p>
+    </div>
+    <div class="trust-stats">
+      <div class="tstat"><strong>0</strong><span>credentials in the zip — placeholders only</span></div>
+      <div class="tstat"><strong>530</strong><span>logic checks in the test harness</span></div>
+      <div class="tstat"><strong>46</strong><span>checks in the end-to-end run</span></div>
+      <div class="tstat"><strong>18</strong><span>languages, RTL included</span></div>
+    </div>
+    <div class="term2" role="img" aria-label="Example privacy check output">
+      <div class="term2-bar"><span class="dots2" aria-hidden="true"><i></i><i></i><i></i></span><span>privacy_check.py</span></div>
+      <pre><span class="dim2">$ python privacy_check.py</span>
+<span class="ok2">✓</span> placeholders only — no tokens, no phone-number IDs
+<span class="ok2">✓</span> no personal names, no test logins, no embedded credentials
+<span class="ok2">✓</span> workflow JSON imports clean — 40 booking nodes · 7 reminder nodes</pre>
+    </div>
+    <p class="micro">Your credentials and client data stay on your machine. <a href="legal.html#privacy">Privacy details</a>.</p>
+  </div>
+</section>
+
 <section class="wrap" id="pricing">
   <div class="section-head">
+    <span class="eyebrow">Pricing</span>
     <h2>Two licences. One codebase.</h2>
     <p>Retail is for one business. Agency is for freelancers and agencies deploying to unlimited client projects. Both include the same v1.7.0 package and twelve months of email support.</p>
   </div>
@@ -447,6 +666,23 @@
   </div>
 </section>
 
+<section class="wrap" id="manage">
+  <div class="section-head">
+    <span class="eyebrow">Your order, your control</span>
+    <h2>Download, invoice, refund — yourself.</h2>
+    <p>Orders are handled by Polar, our merchant of record. The customer portal has your download, receipts and refund actions — or email us and we answer within one business day.</p>
+  </div>
+  <div class="own-grid">
+    <div class="own-card"><h3>Your download</h3><p>The zip link arrives by email and stays in the Polar customer portal.</p></div>
+    <div class="own-card"><h3>Invoices &amp; receipts</h3><p>Polar issues the receipt for tax; download it any time from your portal.</p></div>
+    <div class="own-card"><h3>Refunds</h3><p>Within 14 days if the kit does not import and run as documented.</p></div>
+  </div>
+  <div class="own-cta">
+    <a class="btn" href="https://polar.sh/maemetrics/portal" target="_blank" rel="noopener">Open the customer portal ↗</a>
+    <span class="micro">Sign in with the email you used at checkout.</span>
+  </div>
+</section>
+
 <section class="wrap">
   <div class="req">
     <div class="card">
@@ -478,7 +714,7 @@
 </section>
 
 <section class="wrap" id="faq">
-  <div class="section-head"><h2>Questions before you buy.</h2></div>
+  <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions before you buy.</h2></div>
   <details><summary>Do I need to know n8n?</summary><p>You need to import a workflow and add credentials. The setup guide walks through it; the deploy script creates the database work. If you are not technical, buy only if you have someone who can run it.</p></details>
   <details><summary>Do I need Meta business verification?</summary><p>Yes, for a production number. The kit handles the webhook and templates; Meta handles the business review. The test number is QA-only and limited to a handful of verified recipients.</p></details>
   <details><summary>Does it work in Hebrew and Arabic?</summary><p>Yes — 18 languages, with RTL cards. It detects Hebrew, Arabic, Thai, Lao and Cyrillic automatically; the Language row switches any session.</p></details>
@@ -494,15 +730,18 @@
 </section>
 
 <div class="final">
+  <span class="eyebrow">Don’t learn this the hard way</span>
   <h2>Stop rebuilding the same booking flow.</h2>
   <p>Import the kit, connect the client’s number and calendar, and spend your time on the parts that actually need you.</p>
-  <a class="btn" href="#pricing" style="background:#fff;color:#0c554d">Get the kit</a>
+  <a class="btn" href="#pricing">Get the kit</a>
+  <p class="micro final-fine">One payment · 14-day refund · no subscription</p>
 </div>
 </main>
 
 <footer class="wrap">
   <div>FlowFoundry · WhatsApp Appointment Kit for n8n · <a href="https://maemetrics.com">by MaeMetrics</a></div>
   <div>Retail licence · Agency licence · <a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="mailto:support@maemetrics.com">Support</a></div>
+  <div class="watermark" aria-hidden="true">FlowFoundry</div>
 </footer>
 
 <script>
@@ -513,7 +752,13 @@
   var top=document.querySelector('.top');
   function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;prog.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')'; if(top) top.classList.toggle('scrolled',h.scrollTop>8);}
   addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
-  var els=[].slice.call(document.querySelectorAll('.section-head, .feature, .card, .stat, .shot, .price-card, .final, .lang-table, .filemap, .tree'));
+  var fp=document.querySelector('.flowplay');
+  if(fp){
+    function fpPlay(){ fp.classList.remove('play'); void fp.offsetWidth; fp.classList.add('play'); }
+    fpPlay();
+    if(!reduce) setInterval(function(){ if(!document.hidden) fpPlay(); }, 10500);
+  }
+  var els=[].slice.call(document.querySelectorAll('.section-head, .feature, .card, .stat, .shot, .price-card, .final, .lang-table, .filemap, .tree, .btile, .vcard2, .tstat, .term2, .own-card, .own-cta'));
   els.forEach(function(el){
     el.classList.add('rv');
     var sibs=[].slice.call(el.parentElement.children).filter(function(x){return x.classList.contains('rv');});
@@ -524,6 +769,9 @@
     els.forEach(function(el){io.observe(el);});
     setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);
   } else { els.forEach(function(el){el.classList.add('in');}); }
+  document.querySelectorAll('.btile, .feature, .own-card, .vcard2').forEach(function(t){
+    t.addEventListener('pointermove', function(ev){ var r=t.getBoundingClientRect(); t.style.setProperty('--mx',(ev.clientX-r.left)+'px'); t.style.setProperty('--my',(ev.clientY-r.top)+'px'); });
+  });
   var nums=[].slice.call(document.querySelectorAll('.stats .stat b'));
   if(nums.length && !reduce){
     var targets=nums.map(function(n){var v=parseInt(n.textContent.replace(/[^0-9]/g,''),10);return isNaN(v)?null:v;});
