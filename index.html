@@ -1,143 +1,260 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WhatsApp Appointment Kit for n8n — FlowFoundry</title>
 <meta name="description" content="A complete WhatsApp appointment kit for n8n: booking, reminders, cancellation, visual availability card, Google or Outlook calendar and 18 languages. 40 booking nodes, 7 reminder nodes, 530 checks.">
-<meta name="theme-color" content="#05090c">
-<meta property="og:title" content="WhatsApp Appointment Kit for n8n — FlowFoundry">
-<meta property="og:description" content="A WhatsApp receptionist you can import — booking, reminders, cancellation, calendar and 18 languages for n8n.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://flowfoundry.maemetrics.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232fe3c3'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%2303110e'%3EF%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vault.css?v=1">
-<link rel="stylesheet" href="styles.css?v=1">
-<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --ink:#0d2b27; --ink-2:#173f39; --paper:#f6f1e7; --card:#fffdf8;
+    --line:#d9d0bf; --muted:#5d6f69; --accent:#0d6b5f; --accent-2:#dff1ec;
+    --warm:#eadcc7; --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  a{color:inherit}
+  .top{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.3px}
+  .mark{width:32px;height:32px;border-radius:10px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:900}
+  .top nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+  .top nav a{text-decoration:none}
+  .top .cta{background:var(--accent);color:#fff;text-decoration:none;font-weight:800;
+    padding:11px 16px;border-radius:999px;font-size:14px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:54px 0 44px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-2);
+    color:var(--accent);font-weight:800;font-size:13px;padding:7px 11px;border-radius:999px}
+  h1{font-size:clamp(38px,5.4vw,66px);line-height:.98;letter-spacing:-2.6px;margin:18px 0 18px}
+  .lead{font-size:19px;color:var(--muted);max-width:58ch;margin:0 0 24px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);
+    color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .micro{font-size:13px;color:var(--muted);margin-top:12px}
+  .hero-card{background:var(--ink);border-radius:28px;padding:22px;color:#fff;
+    box-shadow:0 30px 70px rgba(13,43,39,.18);position:relative;overflow:hidden}
+  .hero-card:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+    background:rgba(223,241,236,.12);right:-100px;bottom:-120px}
+  .hero-shot{display:block;max-width:340px;margin:0 auto;border-radius:22px;overflow:hidden;position:relative;z-index:1;box-shadow:0 18px 45px rgba(0,0,0,.28)}
+  .hero-shot img{display:block;width:100%;height:auto}
+  .hero-note{position:relative;z-index:1;text-align:center;color:#9fc7c1;font-size:12px;margin:12px 0 0}
+  .phone{background:#e9e2d5;border-radius:24px;padding:10px;max-width:330px;margin:0 auto;position:relative;z-index:1}
+  .phone-screen{background:#efe9dd;border-radius:18px;padding:12px;color:#132d28}
+  .chat{display:grid;gap:8px;font-size:13px;margin-bottom:10px}
+  .bubble{background:#fff;padding:9px 11px;border-radius:12px 12px 12px 4px;max-width:90%;
+    box-shadow:0 1px 0 rgba(0,0,0,.05)}
+  .bubble.me{background:#d9fdd3;margin-left:auto;border-radius:12px 12px 4px 12px}
+  .bubble b{color:var(--accent)}
+  .bubble img{width:100%;border-radius:9px;display:block;margin-top:7px;border:1px solid #d8cfbf}
+  .chat-label{font-size:11px;color:#5d6f69;margin:0 0 4px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat b{display:block;font-size:26px;letter-spacing:-1px}
+  .stat span{font-size:13px;color:var(--muted)}
+  section{padding:64px 0}
+  .section-head{max-width:720px;margin-bottom:28px}
+  h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-1.5px;margin:0 0 12px}
+  .section-head p{color:var(--muted);font-size:17px;margin:0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{margin:0 0 8px;font-size:19px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .num{width:34px;height:34px;border-radius:11px;background:var(--accent-2);color:var(--accent);
+    display:grid;place-items:center;font-weight:900;margin-bottom:14px}
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .feature b{display:block;margin-bottom:6px}
+  .feature span{font-size:13px;color:var(--muted)}
+  .proof-grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px;align-items:start}
+  .proof-lower{margin-top:18px}
+  .phone-shot img{width:auto;max-width:100%;max-height:720px;margin:0 auto;object-fit:contain}
+  .chat-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .chat-story .shot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}
+  .chat-story .shot img{width:100%;height:auto;border-radius:10px;display:block}
+  .chat-story figcaption{color:var(--muted);font-size:12px;margin-top:8px;padding:0 2px}
+  .picker-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  .picker-strip .shot{display:block;color:var(--ink);text-decoration:none;padding:10px}
+  .picker-strip .shot img{width:100%;height:300px;object-fit:cover;object-position:top;border-radius:10px}
+  .picker-strip .shot small{display:block;color:var(--muted);margin-top:8px;font-size:12px}
+  .workflow-shot img{width:100%;height:auto}
+  .workflow-shot a{display:block}
+  .lang-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14px}
+  .lang-table th,.lang-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .lang-table th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);background:var(--accent-2)}
+  .lang-table tr:last-child td{border-bottom:0}
+  .lang-table td:first-child{font-weight:800}
+  .evidence{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 20px;margin:0 0 18px}
+  .evidence-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .evidence-row:last-child{border-bottom:0}
+  .evidence-row b{display:block;font-size:15px}
+  .evidence-row small{color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;white-space:nowrap}
+  .pass{background:#dff1ec;color:#0d6b5f}
+  .pending{background:#f4e6c8;color:#7a4b06}
+  .demo{background:#e8e2d6;color:#5d4a2e}
+  .tree{background:var(--ink);color:#d9efea;border-radius:18px;padding:20px 22px;overflow:auto;white-space:pre;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .tree b{color:#9fe3c2}
+  .filemap{background:var(--ink);color:#d9efea;border-radius:18px;padding:18px 20px;
+    font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .filemap b{color:#9fe3c2;font-size:14px}
+  .filemap ul{list-style:none;margin:10px 0 0;padding:0}
+  .filemap li{display:flex;gap:16px;justify-content:space-between;padding:7px 0;
+    border-bottom:1px solid rgba(255,255,255,.07)}
+  .filemap li:last-child{border-bottom:0}
+  .filemap code{color:#9fe3c2;font-weight:700;white-space:nowrap}
+  .filemap span{color:#b9d6ce;text-align:right;font-size:12.5px}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .shot img{width:100%;border-radius:10px;display:block}
+  .shot small{display:block;color:var(--muted);margin-top:8px;font-size:12px}
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  .price-card{background:var(--ink);color:#fff;border-radius:26px;padding:30px;position:relative;overflow:hidden}
+  .price-card.light{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .price-card .tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fc7c1}
+  .price-card.light .tag{color:var(--accent)}
+  .big{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;margin:12px 0 4px}
+  .big small{font-size:15px;font-weight:600;color:#b9c7c5}
+  .price-card.light .big small{color:var(--muted)}
+  .price-card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:9px;font-size:14px;color:#dfe9e7}
+  .price-card.light ul{color:var(--muted)}
+  .price-card li:before{content:"—";color:#8fd3c9;margin-right:9px}
+  .price-card.light li:before{color:var(--accent)}
+  .price-card .btn{margin-top:22px;width:100%}
+  .price-card.light .btn{background:var(--accent);color:#fff}
+  .note{font-size:12px;color:#b9c7c5;margin-top:10px}
+  .price-card.light .note{color:var(--muted)}
+  .req{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .req ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+  .req li{margin:6px 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin:8px 0}
+  summary{cursor:pointer;font-weight:800}
+  details p{color:var(--muted);margin:9px 0 0;font-size:15px}
+  .final{background:var(--ink);color:#fff;border-radius:28px;padding:38px;margin:64px auto;width:min(1120px,calc(100% - 40px))}
+  .final h2{color:#fff;margin-bottom:10px}
+  .final p{color:#d9efea;margin:0 0 22px;max-width:62ch}
+  footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0 48px;color:var(--muted);font-size:13px}
+  footer a{color:var(--muted)}
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;gap:28px;padding-top:34px}
+    .hero-card{order:-1}
+    .features{grid-template-columns:1fr 1fr}
+    .proof-grid{grid-template-columns:1fr}
+    .phone-shot img{width:100%;max-height:none}
+    .chat-story{grid-template-columns:1fr 1fr}
+    .chat-story .shot:last-child{grid-column:1/-1}
+    .picker-strip{grid-template-columns:1fr 1fr}
+    .picker-strip .shot:last-child{grid-column:1/-1}
+    .price,.grid3,.req{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .top nav{display:none}
+  }
+  @media(max-width:520px){
+    .wrap{width:calc(100% - 28px)}
+    .features{grid-template-columns:1fr}
+    h1{letter-spacing:-1.6px}
+    .hero-card{padding:14px}
+    .price-card{padding:22px}
+    /* Language table: one card per language, two lines, no clipping. */
+    .lang-table thead{display:none}
+    .lang-table{display:block;width:100%;background:none;border:0;border-radius:0;overflow:visible}
+    .lang-table tbody{display:block}
+    .lang-table tr{position:relative;display:block;padding:14px 16px 12px;margin-bottom:10px;
+      background:var(--card);border:1px solid var(--line);border-radius:14px}
+    .lang-table tr:last-child{margin-bottom:0}
+    .lang-table td{display:inline;border:0;padding:0;font-size:12px;color:var(--muted)}
+    .lang-table td:nth-child(1){display:block;font-size:16px;font-weight:800;color:var(--ink);
+      padding-right:96px;margin-bottom:2px}
+    .lang-table td:nth-child(2)::after{content:" · "}
+    .lang-table td:nth-child(3)::after{content:" · "}
+    .lang-table td:nth-child(5){position:absolute;top:14px;right:16px;max-width:90px;
+      text-align:right;font-size:13px;color:var(--ink)}
+    .tree{font-size:10.5px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
+    .filemap{padding:16px;font-size:12px}
+    .filemap li{display:block}
+    .filemap span{display:block;text-align:left;margin-top:2px;font-size:12px}
+    .chat-story,.picker-strip{grid-template-columns:1fr}
+    .picker-strip .shot img{height:auto;max-height:420px;object-fit:contain}
+  }
+</style>
 </head>
 <body>
-
-<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
-</svg>
-
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">F</span>
-      <span>FlowFoundry</span>
-    </a>
-    <nav aria-label="Main">
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark">F</span> FlowFoundry</div>
+    <nav>
       <a href="#features">What's inside</a>
+      <a href="#setup">Setup</a>
       <a href="#languages">Languages</a>
       <a href="#demo">Chat</a>
+      <a href="#proof">Workflow</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn small" href="#pricing">Get the kit</a>
     </nav>
+    <a class="cta" href="#pricing">Get the kit</a>
   </div>
 </header>
 
-<main id="main">
-
-<section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <span class="orb o1"></span>
-    <span class="orb o2"></span>
-    <span class="orb o3"></span>
-    <span class="gridlines"></span>
-  </div>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="pill reveal"><span class="pulse-dot"></span> n8n 2.x <span class="sep">·</span> WhatsApp Cloud API <span class="sep">·</span> 18 languages</p>
-      <h1 class="reveal" data-d="1">A WhatsApp receptionist<br><span class="grad">you can import.</span></h1>
-      <p class="lede reveal" data-d="2">The complete appointment kit for n8n: booking, confirmations, a visual availability card, 24-hour reminders with Confirm/Cancel, and cancellation for customers with more than one appointment. Google Calendar or Outlook, and a main menu one tap away from every step.</p>
-      <div class="cta-row reveal" data-d="3">
-        <a class="btn lg" href="#pricing">Buy retail — $39</a>
-        <a class="btn ghost lg" href="#pricing">Agency licence — $249</a>
-      </div>
-      <p class="fine reveal hero-fine" data-d="4" style="margin-top:16px">Launch price for the first 50 retail / 20 agency licences. 14-day refund. No subscription.</p>
-      <ul class="trustline reveal" data-d="5">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> One payment, no subscription</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 14-day refund</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> No licence key</li>
-      </ul>
+<main>
+<section class="wrap hero">
+  <div>
+    <span class="eyebrow">n8n 2.x · WhatsApp Cloud API · 18 languages</span>
+    <h1>A WhatsApp receptionist you can import.</h1>
+    <p class="lead">The complete appointment kit for n8n: booking, confirmations, a visual availability card, 24-hour reminders with Confirm/Cancel, and cancellation for customers with more than one appointment. Google Calendar or Outlook, and a main menu one tap away from every step.</p>
+    <div class="actions">
+      <a class="btn" href="#pricing">Buy retail — $39</a>
+      <a class="btn ghost" href="#pricing">Agency licence — $249</a>
     </div>
-    <div class="hero-art reveal" data-d="2">
-      <div class="stage wa-stage">
-        <div class="stage-glow" aria-hidden="true"></div>
-        <div class="bwin">
-          <div class="bbar">
-            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="addr">wa.me · Meta test number</span>
-          </div>
-          <div class="wa-shot">
-            <a href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener" aria-label="Open the full WhatsApp conversation">
-              <img src="assets/whatsapp-real-chat-1.jpg" width="472" height="900" alt="Actual WhatsApp chat showing the booking menu and start of a booking" loading="eager" decoding="async">
-            </a>
-          </div>
-        </div>
-        <span class="fchip teal f1" aria-hidden="true">Booking confirmed · Google Calendar</span>
-        <span class="fchip f2" aria-hidden="true">18 languages · RTL cards</span>
-        <p class="fine wa-note">Actual WhatsApp · Meta test number · test booking</p>
-      </div>
+    <p class="micro">Launch price for the first 50 retail / 20 agency licences. 14-day refund. No subscription.</p>
+    <div class="stats">
+      <div class="stat"><b>40</b><span>booking nodes</span></div>
+      <div class="stat"><b>7</b><span>reminder nodes</span></div>
+      <div class="stat"><b>530</b><span>logic checks</span></div>
+      <div class="stat"><b>18</b><span>languages</span></div>
     </div>
   </div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <div class="marquee-group"><span>Day-first booking</span><i>✦</i><span>Atomic locks</span><i>✦</i><span>Failure compensation</span><i>✦</i><span>Reminder actions</span><i>✦</i><span>Multiple appointments</span><i>✦</i><span>18 languages</span><i>✦</i><span>Google or Outlook</span><i>✦</i><span>Safe updates</span><i>✦</i></div>
-    <div class="marquee-group"><span>Day-first booking</span><i>✦</i><span>Atomic locks</span><i>✦</i><span>Failure compensation</span><i>✦</i><span>Reminder actions</span><i>✦</i><span>Multiple appointments</span><i>✦</i><span>18 languages</span><i>✦</i><span>Google or Outlook</span><i>✦</i><span>Safe updates</span><i>✦</i></div>
-  </div>
-</div>
-
-<section class="numbers" aria-label="Kit at a glance">
-  <div class="wrap numbers-in">
-    <div class="num reveal"><strong>40</strong><em>booking nodes</em></div>
-    <div class="num reveal" data-d="1"><strong>7</strong><em>reminder nodes</em></div>
-    <div class="num reveal" data-d="2"><strong>530</strong><em>logic checks</em></div>
-    <div class="num reveal" data-d="3"><strong>18</strong><em>languages</em></div>
+  <div class="hero-card">
+    <a class="hero-shot" href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener">
+      <img src="assets/whatsapp-real-chat-1.jpg" alt="Actual WhatsApp chat showing the booking menu and start of a booking" loading="eager">
+    </a>
+    <p class="hero-note">Actual WhatsApp · Meta test number · test booking</p>
   </div>
 </section>
 
-<div class="wrap">
-
-<section class="section" id="features">
-  <div class="sec-head">
-    <p class="eyebrow reveal">What's inside</p>
-    <h2 class="reveal" data-d="1">Not another demo workflow.</h2>
-    <p class="lede reveal" data-d="2">Most n8n templates stop at “send a message”. This one handles the parts that break in production: double booking, stale slots, duplicate webhooks, failed calendar writes and customers with several appointments.</p>
+<section class="wrap" id="features">
+  <div class="section-head">
+    <h2>Not another demo workflow.</h2>
+    <p>Most n8n templates stop at “send a message”. This one handles the parts that break in production: double booking, stale slots, duplicate webhooks, failed calendar writes and customers with several appointments.</p>
   </div>
-  <div class="fgrid">
-    <div class="fcard reveal spotlight"><h3>Day-first booking</h3><p>Weekly card, then day, service and time. No ten-row ceiling.</p></div>
-    <div class="fcard reveal spotlight" data-d="1"><h3>Atomic locks</h3><p>Per-phone session lock and per-slot lock; two customers cannot take the same time.</p></div>
-    <div class="fcard reveal spotlight" data-d="2"><h3>Failure compensation</h3><p>If the appointment row fails after the calendar event is created, the event is deleted and the slot released.</p></div>
-    <div class="fcard reveal spotlight"><h3>Reminder actions</h3><p>Confirm arrival or cancel from the template buttons; the bot updates the right appointment.</p></div>
-    <div class="fcard reveal spotlight" data-d="1"><h3>Multiple appointments</h3><p>“Cancel” returns a list, so the customer chooses which booking to cancel.</p></div>
-    <div class="fcard reveal spotlight" data-d="2"><h3>18 languages</h3><p>English, Hebrew, Arabic, Russian, Spanish, French, Portuguese, German, Italian, Turkish, Hindi, Indonesian, Vietnamese, Chinese, Japanese, Korean, Thai and Lao, with RTL cards.</p></div>
-    <div class="fcard reveal spotlight"><h3>Idempotent deploy</h3><p>Creates tables and columns, uploads both workflows, safe to run twice.</p></div>
-    <div class="fcard reveal spotlight" data-d="1"><h3>Real documentation</h3><p>Every node has a note; setup, onboarding, updating and rollback are documented.</p></div>
-    <div class="fcard reveal spotlight" data-d="2"><h3>Google or Outlook</h3><p>Service-account Google Calendar or Microsoft Graph for Outlook/M365. No OAuth app, no password, no credential in n8n.</p></div>
-    <div class="fcard reveal spotlight"><h3>Navigation that works</h3><p>Main menu from any step, one-step back, and hours/prices answers that keep the booking alive.</p></div>
-    <div class="fcard reveal spotlight" data-d="1"><h3>Hardened input</h3><p>Name and text sanitizing, five-id dedupe, invalid-sender gate, and a calendar-outage guard against fake availability.</p></div>
-    <div class="fcard reveal spotlight" data-d="2"><h3>Services and hours</h3><p>Duration, price, buffer, lead time, lunch breaks, closures and overnight hours.</p></div>
-    <div class="fcard reveal spotlight"><h3>Client onboarding</h3><p>Wizard validates Meta, Google and n8n, deploys the client build and writes a handover.</p></div>
-    <div class="fcard reveal spotlight" data-d="1"><h3>Safe updates</h3><p>Plan and diff, preserve credentials, snapshot, apply, test and rollback.</p></div>
+  <div class="features">
+    <div class="feature"><b>Day-first booking</b><span>Weekly card, then day, service and time. No ten-row ceiling.</span></div>
+    <div class="feature"><b>Atomic locks</b><span>Per-phone session lock and per-slot lock; two customers cannot take the same time.</span></div>
+    <div class="feature"><b>Failure compensation</b><span>If the appointment row fails after the calendar event is created, the event is deleted and the slot released.</span></div>
+    <div class="feature"><b>Reminder actions</b><span>Confirm arrival or cancel from the template buttons; the bot updates the right appointment.</span></div>
+    <div class="feature"><b>Multiple appointments</b><span>“Cancel” returns a list, so the customer chooses which booking to cancel.</span></div>
+    <div class="feature"><b>18 languages</b><span>English, Hebrew, Arabic, Russian, Spanish, French, Portuguese, German, Italian, Turkish, Hindi, Indonesian, Vietnamese, Chinese, Japanese, Korean, Thai and Lao, with RTL cards.</span></div>
+    <div class="feature"><b>Idempotent deploy</b><span>Creates tables and columns, uploads both workflows, safe to run twice.</span></div>
+    <div class="feature"><b>Real documentation</b><span>Every node has a note; setup, onboarding, updating and rollback are documented.</span></div>
+    <div class="feature"><b>Google or Outlook</b><span>Service-account Google Calendar or Microsoft Graph for Outlook/M365. No OAuth app, no password, no credential in n8n.</span></div>
+    <div class="feature"><b>Navigation that works</b><span>Main menu from any step, one-step back, and hours/prices answers that keep the booking alive.</span></div>
+    <div class="feature"><b>Hardened input</b><span>Name and text sanitizing, five-id dedupe, invalid-sender gate, and a calendar-outage guard against fake availability.</span></div>
+    <div class="feature"><b>Services and hours</b><span>Duration, price, buffer, lead time, lunch breaks, closures and overnight hours.</span></div>
+    <div class="feature"><b>Client onboarding</b><span>Wizard validates Meta, Google and n8n, deploys the client build and writes a handover.</span></div>
+    <div class="feature"><b>Safe updates</b><span>Plan and diff, preserve credentials, snapshot, apply, test and rollback.</span></div>
   </div>
 </section>
 
-<section class="section" id="languages">
-  <div class="sec-head">
-    <p class="eyebrow reveal">Languages</p>
-    <h2 class="reveal" data-d="1">18 languages, not one translated menu.</h2>
-    <p class="lede reveal" data-d="2">The conversation, service names, day/time lists, confirmations and calendar card all follow the selected language. Hebrew and Arabic are RTL; Thai and Lao use the right font and shaping.</p>
+<section class="wrap" id="languages">
+  <div class="section-head">
+    <h2>18 languages, not one translated menu.</h2>
+    <p>The conversation, service names, day/time lists, confirmations and calendar card all follow the selected language. Hebrew and Arabic are RTL; Thai and Lao use the right font and shaping.</p>
   </div>
-  <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Languages table (scrolls horizontally on narrow screens)">
+  <div style="overflow-x:auto">
     <table class="lang-table">
       <thead><tr><th>Language</th><th>Code</th><th>Direction</th><th>Card font</th><th>Native name</th></tr></thead>
       <tbody>
@@ -162,32 +279,29 @@
       </tbody>
     </table>
   </div>
-  <p class="fine" style="margin-top:16px">The language menu can switch any session. The default language is set per client; Hebrew, Arabic, Cyrillic, Devanagari, Thai, Lao, Chinese, Japanese and Korean are detected from their script. English is the fallback when a message has no language signal.</p>
+  <p class="micro">The language menu can switch any session. The default language is set per client; Hebrew, Arabic, Cyrillic, Devanagari, Thai, Lao, Chinese, Japanese and Korean are detected from their script. English is the fallback when a message has no language signal.</p>
 </section>
 
-<section class="section" id="setup">
-  <div class="sec-head">
-    <p class="eyebrow reveal">Setup</p>
-    <h2 class="reveal" data-d="1">One file. No config files.</h2>
-    <p class="lede reveal" data-d="2">Double-click <b>SETUP-WINDOWS.bat</b> (or run <code>./setup.sh</code>). The wizard asks plain questions, starts n8n and the helper with Docker, proves the calendar with a real create-and-delete, checks the Meta token, installs both workflows, attaches the WhatsApp credential and activates them.</p>
+<section class="wrap" id="setup">
+  <div class="section-head">
+    <h2>One file. No config files.</h2>
+    <p>Double-click <b>SETUP-WINDOWS.bat</b> (or run <code>./setup.sh</code>). The wizard asks plain questions, starts n8n and the helper with Docker, proves the calendar with a real create-and-delete, checks the Meta token, installs both workflows, attaches the WhatsApp credential and activates them.</p>
   </div>
-  <div class="fgrid cols2">
-    <div class="fcard reveal spotlight"><h3>Defaults everywhere</h3><p>Press Enter to accept. Every question says where to find the value.</p></div>
-    <div class="fcard reveal spotlight" data-d="1"><h3>Self-healing</h3><p>The doctor restarts a stopped helper or reactivates a workflow. Re-running setup keeps your data.</p></div>
-    <div class="fcard reveal spotlight"><h3>Safe to repeat</h3><p>Credentials and the trigger webhook URL survive updates, so Meta keeps working.</p></div>
-    <div class="fcard reveal spotlight" data-d="1"><h3>18 languages</h3><p>Pick the default in the wizard; customers switch any time from the menu.</p></div>
+  <div class="features">
+    <div class="feature"><b>Defaults everywhere</b><span>Press Enter to accept. Every question says where to find the value.</span></div>
+    <div class="feature"><b>Self-healing</b><span>The doctor restarts a stopped helper or reactivates a workflow. Re-running setup keeps your data.</span></div>
+    <div class="feature"><b>Safe to repeat</b><span>Credentials and the trigger webhook URL survive updates, so Meta keeps working.</span></div>
+    <div class="feature"><b>18 languages</b><span>Pick the default in the wizard; customers switch any time from the menu.</span></div>
   </div>
 </section>
 
-<section class="section" id="contents">
-  <div class="sec-head">
-    <p class="eyebrow reveal">What's in the zip</p>
-    <h2 class="reveal" data-d="1">A zip that explains itself.</h2>
-    <p class="lede reveal" data-d="2">The technical files are grouped together, the guides are separate, and client data lives outside the code. Open START-HERE and ignore the machine room until you need it.</p>
+<section class="wrap" id="contents">
+  <div class="section-head">
+    <h2>A zip that explains itself.</h2>
+    <p>The technical files are grouped together, the guides are separate, and client data lives outside the code. Open START-HERE and ignore the machine room until you need it.</p>
   </div>
-  <div class="term reveal" aria-label="Zip contents">
-    <div class="term-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>WhatsApp-Appointment-Kit-1.7.0/</span></div>
-    <ul class="filemap">
+  <div class="filemap"><b>WhatsApp-Appointment-Kit-1.7.0/</b>
+    <ul>
       <li><code>SETUP-WINDOWS.bat</code><span>double-click: guided setup</span></li>
       <li><code>setup.sh</code><span>same wizard on Linux/macOS</span></li>
       <li><code>START-HERE.md</code><span>what to have ready, what happens next</span></li>
@@ -200,60 +314,54 @@
       <li><code>LICENSE.txt</code><span>your retail or agency licence</span></li>
     </ul>
   </div>
-  <p class="fine" style="margin-top:16px">The retail and agency zips contain the same code; the licence file and permitted use differ. License keys are not required and are not used.</p>
+  <p class="micro">The retail and agency zips contain the same code; the licence file and permitted use differ. License keys are not required and are not used.</p>
 </section>
 
-<section class="section" id="demo">
-  <div class="sec-head">
-    <p class="eyebrow reveal">Real chat</p>
-    <h2 class="reveal" data-d="1">Real WhatsApp. Real booking.</h2>
-    <p class="lede reveal" data-d="2">This is the actual WhatsApp conversation with the Meta test number, not a render. It shows the menu, the service step, the native day and time pickers, the name step, the confirmation, and the booked receipt. The test name is <b>Atlas Testing</b>; no real customer data is shown.</p>
+<section class="wrap" id="demo">
+  <div class="section-head">
+    <h2>Real WhatsApp. Real booking.</h2>
+    <p>This is the actual WhatsApp conversation with the Meta test number, not a render. It shows the menu, the service step, the native day and time pickers, the name step, the confirmation, and the booked receipt. The test name is <b>Atlas Testing</b>; no real customer data is shown.</p>
   </div>
   <div class="chat-story">
-    <figure class="shot reveal"><img loading="lazy" src="assets/whatsapp-real-chat-1.jpg" width="472" height="900" alt="Actual WhatsApp chat: menu and booking start"><figcaption>01 · Menu and booking start</figcaption></figure>
-    <figure class="shot reveal" data-d="1"><img loading="lazy" src="assets/whatsapp-real-chat-2.jpg" width="472" height="900" alt="Actual WhatsApp chat: day, time and name steps"><figcaption>02 · Day, time and name</figcaption></figure>
-    <figure class="shot reveal" data-d="2"><img loading="lazy" src="assets/whatsapp-real-chat-3.jpg" width="472" height="900" alt="Actual WhatsApp chat: confirmation and booked receipt"><figcaption>03 · Confirmation and receipt</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-1.jpg" alt="Actual WhatsApp chat: menu and booking start"><figcaption>01 · Menu and booking start</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-2.jpg" alt="Actual WhatsApp chat: day, time and name steps"><figcaption>02 · Day, time and name</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/whatsapp-real-chat-3.jpg" alt="Actual WhatsApp chat: confirmation and booked receipt"><figcaption>03 · Confirmation and receipt</figcaption></figure>
   </div>
-  <p class="fine" style="margin-top:14px">Same chat, split into three readable screens. <a href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener">Open the complete conversation</a>.</p>
+  <p class="micro">Same chat, split into three readable screens. <a href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener">Open the complete conversation</a>.</p>
   <div class="picker-strip">
-    <a class="shot reveal" href="assets/whatsapp-real-options.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-options-thumb.jpg" width="600" height="880" alt="Actual WhatsApp option picker"><small>Actual option picker</small></a>
-    <a class="shot reveal" data-d="1" href="assets/whatsapp-real-days.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-days-thumb.jpg" width="600" height="989" alt="Actual WhatsApp day picker"><small>Actual day picker</small></a>
-    <a class="shot reveal" data-d="2" href="assets/whatsapp-real-times.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-times-thumb.jpg" width="600" height="1186" alt="Actual WhatsApp time picker"><small>Actual time picker</small></a>
+    <a class="shot" href="assets/whatsapp-real-options.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-options-thumb.jpg" alt="Actual WhatsApp option picker"><small>Actual option picker</small></a>
+    <a class="shot" href="assets/whatsapp-real-days.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-days-thumb.jpg" alt="Actual WhatsApp day picker"><small>Actual day picker</small></a>
+    <a class="shot" href="assets/whatsapp-real-times.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/whatsapp-real-times-thumb.jpg" alt="Actual WhatsApp time picker"><small>Actual time picker</small></a>
   </div>
 </section>
 
-<section class="section" id="proof">
-  <div class="sec-head">
-    <p class="eyebrow reveal">Proof</p>
-    <h2 class="reveal" data-d="1">See the workflow do the work.</h2>
-    <p class="lede reveal" data-d="2">The workflow and calendar behind the chat above. Both are actual captures: the imported n8n editor and the test Google Calendar used by the booking flow.</p>
+<section class="wrap" id="proof">
+  <div class="section-head">
+    <h2>See the workflow do the work.</h2>
+    <p>The workflow and calendar behind the chat above. Both are actual captures: the imported n8n editor and the test Google Calendar used by the booking flow.</p>
   </div>
-  <div class="wframe reveal">
-    <div class="wbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="wurl">n8n · booking workflow</span></div>
+  <div class="shot workflow-shot">
     <a href="assets/n8n-workflow-canvas.png" target="_blank" rel="noopener">
-      <img loading="lazy" src="assets/n8n-workflow-canvas.png" width="1920" height="990" alt="Actual n8n editor showing the 40-node booking workflow">
+      <img loading="lazy" src="assets/n8n-workflow-canvas.png" alt="Actual n8n editor showing the 40-node booking workflow">
     </a>
+    <small>Actual n8n editor · 40-node booking workflow · open full size</small>
   </div>
-  <p class="fine shot-cap">Actual n8n editor · 40-node booking workflow · open full size</p>
-  <div class="wframe reveal" style="margin-top:22px">
-    <div class="wbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="wurl">calendar.google.com · test calendar</span></div>
-    <img loading="lazy" src="assets/google-calendar-week.png" width="1600" height="1100" alt="Actual Google Calendar week view with eight demo appointments">
+  <div class="shot" style="margin-top:18px">
+    <img loading="lazy" src="assets/google-calendar-week.png" alt="Actual Google Calendar week view with eight demo appointments">
+    <small>Actual Google Calendar week view · test calendar · eight demo appointments · 26–29 Oct 2026</small>
   </div>
-  <p class="fine shot-cap">Actual Google Calendar week view · test calendar · eight demo appointments · 26–29 Oct 2026</p>
 </section>
 
-<section class="section pricing" id="pricing" style="padding-top:0;border-top:0">
-  <div class="sec-head">
-    <p class="eyebrow reveal">Pricing</p>
-    <h2 class="reveal" data-d="1">Two licences. One codebase.</h2>
-    <p class="lede reveal" data-d="2">Retail is for one business. Agency is for freelancers and agencies deploying to unlimited client projects. Both include the same v1.7.0 package and twelve months of email support.</p>
+<section class="wrap" id="pricing">
+  <div class="section-head">
+    <h2>Two licences. One codebase.</h2>
+    <p>Retail is for one business. Agency is for freelancers and agencies deploying to unlimited client projects. Both include the same v1.7.0 package and twelve months of email support.</p>
   </div>
-  <div class="price-grid">
-    <div class="price-card featured reveal">
-      <div class="price-glow" aria-hidden="true"></div>
-      <div class="plan-name">Retail licence</div>
-      <div class="price-head"><span class="amount">$39</span><span class="per">launch · $49 list</span></div>
-      <ul class="ticks">
+  <div class="price">
+    <div class="price-card light">
+      <div class="tag">Retail licence</div>
+      <div class="big">$39 <small>launch · $49 list</small></div>
+      <ul>
         <li>One business, one n8n instance</li>
         <li>40-node booking + 7-node reminder workflow</li>
         <li>18 languages and RTL cards</li>
@@ -263,13 +371,13 @@
         <li>Setup, updating and handover docs</li>
         <li>12 months of email support and updates</li>
       </ul>
-      <a class="btn wide" href="https://buy.polar.sh/polar_cl_5TJ2w9Cs6H8k7DFMHOkmCC4vgF5r9D1Xf7FL53fbeo8">Buy retail — $39</a>
-      <p class="fine">Launch price for the first 50 licences ($49 after). One payment, no subscription, no licence key. 14-day refund if it does not import and run as documented. Checkout by Polar, our merchant of record; the download link arrives by email and in the Polar customer portal.</p>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_5TJ2w9Cs6H8k7DFMHOkmCC4vgF5r9D1Xf7FL53fbeo8">Buy retail — $39</a>
+      <p class="note">Launch price for the first 50 licences ($49 after). One payment, no subscription, no licence key. 14-day refund if it does not import and run as documented. Checkout by Polar, our merchant of record; the download link arrives by email and in the Polar customer portal.</p>
     </div>
-    <div class="price-card reveal" data-d="1">
-      <div class="plan-name">Agency licence</div>
-      <div class="price-head"><span class="amount">$249</span><span class="per">launch · $299 list</span></div>
-      <ul class="ticks">
+    <div class="price-card">
+      <div class="tag">Agency licence</div>
+      <div class="big">$249 <small>launch · $299 list</small></div>
+      <ul>
         <li>Unlimited client projects</li>
         <li>Everything in the retail licence</li>
         <li>Use it as your own delivery kit</li>
@@ -279,17 +387,17 @@
         <li>12 months of updates</li>
         <li>Built for n8n freelancers and agencies</li>
       </ul>
-      <a class="btn ghost wide" href="https://buy.polar.sh/polar_cl_zdeCR6c90jyI0R5RoJh51rP1eH5JN90zSd4VG3tGsix">Buy agency — $249</a>
-      <p class="fine">Launch price for the first 20 agencies ($299 after). One payment, no subscription, no licence key. One agency sale replaces six retail sales. Checkout by Polar, our merchant of record.</p>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_zdeCR6c90jyI0R5RoJh51rP1eH5JN90zSd4VG3tGsix">Buy agency — $249</a>
+      <p class="note">Launch price for the first 20 agencies ($299 after). One payment, no subscription, no licence key. One agency sale replaces six retail sales. Checkout by Polar, our merchant of record.</p>
     </div>
   </div>
 </section>
 
-<section class="section" aria-label="Requirements and limits">
-  <div class="tiles2">
-    <div class="tile reveal spotlight">
+<section class="wrap">
+  <div class="req">
+    <div class="card">
       <h3>What you need</h3>
-      <ul class="boxlist">
+      <ul>
         <li>n8n 2.x, tested on 2.44.4</li>
         <li>A Meta app with WhatsApp Cloud API and a WABA</li>
         <li>A spare phone number for the business</li>
@@ -300,9 +408,9 @@
         <li>Linux or Windows host, and admin access to n8n and Meta</li>
       </ul>
     </div>
-    <div class="tile reveal spotlight" data-d="1">
+    <div class="card">
       <h3>What it is not</h3>
-      <ul class="boxlist no">
+      <ul>
         <li>Not a hosted SaaS — you run n8n and the helper yourself</li>
         <li>Not a Meta verification or business-registration service</li>
         <li>Not a no-code product for a non-technical owner</li>
@@ -315,59 +423,32 @@
   </div>
 </section>
 
-<section class="section faq" id="faq" style="padding-top:0;border-top:0">
-  <div class="sec-head">
-    <p class="eyebrow reveal">FAQ</p>
-    <h2 class="reveal" data-d="1">Questions before you buy.</h2>
-  </div>
-  <div class="faq-list">
-    <details class="reveal"><summary>Do I need to know n8n?</summary><p>You need to import a workflow and add credentials. The setup guide walks through it; the deploy script creates the database work. If you are not technical, buy only if you have someone who can run it.</p></details>
-    <details class="reveal"><summary>Do I need Meta business verification?</summary><p>Yes, for a production number. The kit handles the webhook and templates; Meta handles the business review. The test number is QA-only and limited to a handful of verified recipients.</p></details>
-    <details class="reveal"><summary>Does it work in Hebrew and Arabic?</summary><p>Yes — 18 languages, with RTL cards. It detects Hebrew, Arabic, Thai, Lao and Cyrillic automatically; the Language row switches any session.</p></details>
-    <details class="reveal"><summary>Can I use it for clients?</summary><p>With the agency licence, yes, for unlimited client projects. The retail licence covers one business. You may not resell or redistribute the source itself.</p></details>
-    <details class="reveal"><summary>What if it breaks?</summary><p>Twelve months of email support. Send the workflow name, execution ID and error. Refund within 14 days if it does not import and run as documented.</p></details>
-    <details class="reveal"><summary>Does the template contain your data?</summary><p>No. It ships with placeholders only: no tokens, real phone-number IDs, personal names, test logins or embedded credentials. <code>privacy_check.py</code> enforces this.</p></details>
-    <details class="reveal"><summary>Do I need a licence key?</summary><p>No. The product is n8n workflow JSON; a key cannot enforce a copyable file. Your order receipt and the <code>LICENSE.txt</code> inside the zip are the licence record.</p></details>
-    <details class="reveal"><summary>Is the WhatsApp image a real phone screenshot?</summary><p>Yes. The customer-view image is an actual WhatsApp capture from the Meta test number, using the test name “Atlas Testing”. It shows a real booking, real day and time pickers, and the booking receipt. No real customer data is shown.</p></details>
-    <details class="reveal"><summary>What is tested, and what is not?</summary><p>Tested: 530 logic checks, 20 helper tests, a 46-check end-to-end run of the real workflow (including a real Google event created and cancelled), trigger signature and status-filter cases, static audit 0/0, privacy gate, clean 40/7 import, and a test-mode paid checkout at $39. Checkout links for both licences are live on Polar (retail $39, agency $249, tax handled at checkout). Not yet: a live end-to-end purchase on Polar, a live Outlook tenant run, and a production WhatsApp number.</p></details>
-    <details class="reveal"><summary>Do I need a company to buy it?</summary><p>No company is needed to buy the template. A production WhatsApp number may require Meta business verification in your own account; that is between you and Meta, not part of this purchase.</p></details>
-    <details class="reveal"><summary>Does it work with Outlook?</summary><p>Yes. Set <code>CALENDAR_PROVIDER=outlook</code> and the helper talks to Microsoft Graph with app-only credentials (no user sign-in, no consent screen). Every booking also carries Add-to-Google and Add-to-Outlook links for the customer. Google Calendar remains the default. Calendly is not supported.</p></details>
-    <details class="reveal"><summary>Can the customer get back to the menu?</summary><p>Yes. Every list has a Main menu row, and typing <code>menu</code> (or <code>start over</code>, <code>restart</code>, <code>home</code>, <code>0</code>) returns to the menu from any step. <code>back</code> goes one step back. Hours, prices and human answers do not cancel a booking in progress.</p></details>
-  </div>
+<section class="wrap" id="faq">
+  <div class="section-head"><h2>Questions before you buy.</h2></div>
+  <details><summary>Do I need to know n8n?</summary><p>You need to import a workflow and add credentials. The setup guide walks through it; the deploy script creates the database work. If you are not technical, buy only if you have someone who can run it.</p></details>
+  <details><summary>Do I need Meta business verification?</summary><p>Yes, for a production number. The kit handles the webhook and templates; Meta handles the business review. The test number is QA-only and limited to a handful of verified recipients.</p></details>
+  <details><summary>Does it work in Hebrew and Arabic?</summary><p>Yes — 18 languages, with RTL cards. It detects Hebrew, Arabic, Thai, Lao and Cyrillic automatically; the Language row switches any session.</p></details>
+  <details><summary>Can I use it for clients?</summary><p>With the agency licence, yes, for unlimited client projects. The retail licence covers one business. You may not resell or redistribute the source itself.</p></details>
+  <details><summary>What if it breaks?</summary><p>Twelve months of email support. Send the workflow name, execution ID and error. Refund within 14 days if it does not import and run as documented.</p></details>
+  <details><summary>Does the template contain your data?</summary><p>No. It ships with placeholders only: no tokens, real phone-number IDs, personal names, test logins or embedded credentials. <code>privacy_check.py</code> enforces this.</p></details>
+  <details><summary>Do I need a licence key?</summary><p>No. The product is n8n workflow JSON; a key cannot enforce a copyable file. Your order receipt and the <code>LICENSE.txt</code> inside the zip are the licence record.</p></details>
+  <details><summary>Is the WhatsApp image a real phone screenshot?</summary><p>Yes. The customer-view image is an actual WhatsApp capture from the Meta test number, using the test name “Atlas Testing”. It shows a real booking, real day and time pickers, and the booking receipt. No real customer data is shown.</p></details>
+  <details><summary>What is tested, and what is not?</summary><p>Tested: 530 logic checks, 20 helper tests, a 46-check end-to-end run of the real workflow (including a real Google event created and cancelled), trigger signature and status-filter cases, static audit 0/0, privacy gate, clean 40/7 import, and a test-mode paid checkout at $39. Checkout links for both licences are live on Polar (retail $39, agency $249, tax handled at checkout). Not yet: a live end-to-end purchase on Polar, a live Outlook tenant run, and a production WhatsApp number.</p></details>
+  <details><summary>Do I need a company to buy it?</summary><p>No company is needed to buy the template. A production WhatsApp number may require Meta business verification in your own account; that is between you and Meta, not part of this purchase.</p></details>
+  <details><summary>Does it work with Outlook?</summary><p>Yes. Set <code>CALENDAR_PROVIDER=outlook</code> and the helper talks to Microsoft Graph with app-only credentials (no user sign-in, no consent screen). Every booking also carries Add-to-Google and Add-to-Outlook links for the customer. Google Calendar remains the default. Calendly is not supported.</p></details>
+  <details><summary>Can the customer get back to the menu?</summary><p>Yes. Every list has a Main menu row, and typing <code>menu</code> (or <code>start over</code>, <code>restart</code>, <code>home</code>, <code>0</code>) returns to the menu from any step. <code>back</code> goes one step back. Hours, prices and human answers do not cancel a booking in progress.</p></details>
 </section>
-
-<div class="section" style="padding-top:0">
-  <div class="final-cta reveal">
-    <h2>Stop rebuilding the same booking flow.</h2>
-    <p>Import the kit, connect the client’s number and calendar, and spend your time on the parts that actually need you.</p>
-    <div class="cta-row">
-      <a class="btn lg" href="#pricing">Get the kit</a>
-    </div>
-  </div>
-</div>
-
-</div>
-
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-in">
-      <div class="foot-brand">
-        <span class="brand-mark" aria-hidden="true">F</span>
-        <div><strong>FlowFoundry</strong><span class="fine">WhatsApp Appointment Kit for n8n · <a href="https://maemetrics.com">by MaeMetrics</a></span></div>
-      </div>
-      <nav aria-label="Footer">
-        <a href="#pricing">Pricing</a>
-        <a href="legal.html#privacy">Privacy</a>
-        <a href="legal.html#terms">Terms</a>
-        <a href="mailto:support@maemetrics.com">Support</a>
-      </nav>
-    </div>
-  </div>
-  <div class="foot-mark" aria-hidden="true">FlowFoundry</div>
-</footer>
+<div class="final">
+  <h2>Stop rebuilding the same booking flow.</h2>
+  <p>Import the kit, connect the client’s number and calendar, and spend your time on the parts that actually need you.</p>
+  <a class="btn" href="#pricing" style="background:#fff;color:#0c554d">Get the kit</a>
+</div>
 
-<script src="vault.js?v=1" defer></script>
+<footer class="wrap">
+  <div>FlowFoundry · WhatsApp Appointment Kit for n8n · <a href="https://maemetrics.com">by MaeMetrics</a></div>
+  <div>Retail licence · Agency licence · <a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="mailto:support@maemetrics.com">Support</a></div>
+</footer>
 </body>
 </html>
