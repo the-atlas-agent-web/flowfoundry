@@ -202,6 +202,25 @@
     .feature,.card,.stat,.shot,.price-card,.filemap,.btn,.top{transition:none!important}
     .feature:hover,.card:hover,.stat:hover,.shot:hover,.btn:hover{transform:none!important}
   }
+
+  /* ---- animated product example: real WhatsApp booking flow in the hero ---- */
+  .flow-stage{position:relative;z-index:1;width:min(330px,100%);margin:0 auto;border-radius:22px;overflow:hidden;background:#0b1512;aspect-ratio:472/900;box-shadow:0 18px 45px rgba(0,0,0,.28)}
+  .flow-slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .65s ease, visibility .65s}
+  .flow-slide.is-active{opacity:1;visibility:visible}
+  .flow-slide img{display:block;width:100%;height:100%;object-fit:cover}
+  .flow-slide:focus-visible{outline:2px solid #9fe3c2;outline-offset:-3px}
+  .flow-toast{position:absolute;left:50%;bottom:14px;z-index:2;transform:translate(-50%,8px);opacity:0;transition:opacity .45s ease, transform .45s ease;background:#0d3b2f;color:#dff7ee;border:1px solid rgba(124,227,139,.55);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.35);pointer-events:none}
+  .flow-stage[data-step="2"] .flow-toast{opacity:1;transform:translate(-50%,0)}
+  .flow-steps{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;margin:14px auto 0;flex-wrap:wrap}
+  .flow-step{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#c9ded8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .flow-step i{font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;opacity:.7}
+  .flow-step:hover{border-color:rgba(159,227,194,.6);color:#fff}
+  .flow-step.is-active{background:#9fe3c2;border-color:#9fe3c2;color:#0d2b27}
+  .flow-step.is-active i{opacity:1}
+  .flow-step:focus-visible{outline:2px solid #9fe3c2;outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){
+    .flow-slide,.flow-toast{transition:none!important}
+  }
 </style>
 </head>
 <body>
@@ -239,10 +258,24 @@
       <div class="stat"><b>18</b><span>languages</span></div>
     </div>
   </div>
-  <div class="hero-card">
-    <a class="hero-shot" href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener">
-      <img src="assets/whatsapp-real-chat-1.jpg" alt="Actual WhatsApp chat showing the booking menu and start of a booking" loading="eager">
-    </a>
+  <div class="hero-card" data-flow>
+    <div class="flow-stage" data-step="0">
+      <a class="flow-slide is-active" href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener" aria-label="Open the full WhatsApp conversation — step 1: menu and booking start">
+        <img src="assets/whatsapp-real-chat-1.jpg" width="472" height="900" alt="Actual WhatsApp chat: menu and booking start" loading="eager">
+      </a>
+      <a class="flow-slide" href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" aria-label="Open the full WhatsApp conversation — step 2: day, time and name">
+        <img src="assets/whatsapp-real-chat-2.jpg" width="472" height="900" alt="Actual WhatsApp chat: day, time and name steps" loading="lazy">
+      </a>
+      <a class="flow-slide" href="assets/whatsapp-real-chat.jpg" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" aria-label="Open the full WhatsApp conversation — step 3: confirmation and receipt">
+        <img src="assets/whatsapp-real-chat-3.jpg" width="472" height="900" alt="Actual WhatsApp chat: confirmation and booked receipt" loading="lazy">
+      </a>
+      <span class="flow-toast" aria-hidden="true">Booking confirmed · Google Calendar</span>
+    </div>
+    <div class="flow-steps" role="tablist" aria-label="Booking flow">
+      <button class="flow-step is-active" type="button" role="tab" aria-selected="true" data-flow-step="0"><i>1</i>Menu</button>
+      <button class="flow-step" type="button" role="tab" aria-selected="false" data-flow-step="1"><i>2</i>Day &amp; time</button>
+      <button class="flow-step" type="button" role="tab" aria-selected="false" data-flow-step="2"><i>3</i>Confirmed</button>
+    </div>
     <p class="hero-note">Actual WhatsApp · Meta test number · test booking</p>
   </div>
 </section>
@@ -511,6 +544,32 @@
       io2.observe(statsEl);
     } else run();
   }
+})();
+</script>
+
+<script>
+(function(){
+  var card=document.querySelector('[data-flow]'); if(!card) return;
+  var slides=[].slice.call(card.querySelectorAll('.flow-slide'));
+  var steps=[].slice.call(card.querySelectorAll('[data-flow-step]'));
+  var stage=card.querySelector('.flow-stage');
+  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  var idx=0, timer=null, paused=false;
+  function show(i){
+    idx=(i+slides.length)%slides.length;
+    slides.forEach(function(s,k){ var on=k===idx; s.classList.toggle('is-active',on); s.setAttribute('aria-hidden',on?'false':'true'); s.tabIndex=on?0:-1; });
+    steps.forEach(function(b,k){ var on=k===idx; b.classList.toggle('is-active',on); b.setAttribute('aria-selected',on?'true':'false'); });
+    stage.setAttribute('data-step',String(idx));
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  function start(){ stop(); if(reduce) return; timer=setInterval(function(){ if(!paused && !document.hidden) show(idx+1); },4200); }
+  steps.forEach(function(b,k){ b.addEventListener('click', function(){ show(k); start(); }); });
+  card.addEventListener('mouseenter', function(){ paused=true; });
+  card.addEventListener('mouseleave', function(){ paused=false; });
+  card.addEventListener('focusin', function(){ paused=true; });
+  card.addEventListener('focusout', function(e){ if(!card.contains(e.relatedTarget)) paused=false; });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else start(); });
+  show(0); start();
 })();
 </script>
 </body>
