@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flowfoundry.maemetrics.com/sitemap.xml
